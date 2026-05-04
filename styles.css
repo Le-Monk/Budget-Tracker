@@ -33,7 +33,8 @@ body {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
 }
 
@@ -323,6 +324,7 @@ h1 {
 
 .status {
   width: 0.75rem;
+  flex: 0 0 auto;
   height: 0.75rem;
   border-radius: 50%;
 }
@@ -339,11 +341,139 @@ h1 {
   background: var(--coral);
 }
 
+.status.neutral {
+  background: var(--line);
+}
+
 .dashboard-grid,
-.lower-grid {
+.lower-grid,
+.entry-grid {
   display: grid;
   gap: 1rem;
   margin-top: 1rem;
+}
+
+.entry-grid {
+  grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.1fr);
+}
+
+.payment-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.payment-form label {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.payment-form input,
+.payment-form select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.78rem 0.85rem;
+  background: white;
+  color: var(--ink);
+}
+
+.payment-form input:focus,
+.payment-form select:focus {
+  border-color: #91c5b0;
+  outline: 3px solid rgba(21, 131, 94, 0.13);
+}
+
+.primary-action,
+.secondary-action {
+  border: 0;
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary-action {
+  grid-column: 1 / -1;
+  background: var(--ink);
+  color: white;
+}
+
+.secondary-action {
+  width: 100%;
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+}
+
+.primary-action:hover,
+.primary-action:focus-visible,
+.secondary-action:hover,
+.secondary-action:focus-visible,
+.tracked-item button:hover,
+.tracked-item button:focus-visible {
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.item-list {
+  display: grid;
+  gap: 0.75rem;
+  max-height: 440px;
+  overflow: auto;
+  padding-right: 0.15rem;
+}
+
+.tracked-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.85rem;
+  background: white;
+}
+
+.tracked-item strong,
+.tracked-item span {
+  display: block;
+}
+
+.tracked-item span {
+  margin-top: 0.2rem;
+  color: var(--muted);
+}
+
+.item-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.tracked-item button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.5rem 0.7rem;
+  background: #f7faf8;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.empty-state {
+  border: 1px dashed #b8c9c1;
+  border-radius: var(--radius);
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.58);
+  color: var(--muted);
+  font-weight: 700;
 }
 
 .dashboard-grid {
@@ -426,6 +556,15 @@ h1 {
   background: white;
 }
 
+.timeline-item.is-paid {
+  opacity: 0.68;
+}
+
+.timeline-item.is-paid .timeline-date {
+  background: #f1f3f2;
+  color: var(--muted);
+}
+
 .timeline-date {
   display: grid;
   place-items: center;
@@ -477,6 +616,24 @@ h1 {
 
 .connection-row b {
   color: var(--green);
+}
+
+.automation-summary {
+  display: grid;
+  gap: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  background: white;
+}
+
+.automation-summary strong,
+.automation-summary span {
+  display: block;
+}
+
+.automation-summary span {
+  color: var(--muted);
 }
 
 .source-icon {
@@ -541,6 +698,11 @@ h1 {
   color: var(--muted);
   font-weight: 800;
   cursor: pointer;
+}
+
+.quest-list label.is-complete {
+  color: var(--green);
+  background: #f0faf5;
 }
 
 .quest-list input {
@@ -608,7 +770,8 @@ h1 {
 @media (max-width: 940px) {
   .hero-grid,
   .lower-grid,
-  .dashboard-grid {
+  .dashboard-grid,
+  .entry-grid {
     grid-template-columns: 1fr;
   }
 
@@ -653,8 +816,18 @@ h1 {
   }
 
   .spending-layout,
-  .timeline-item {
+  .timeline-item,
+  .tracked-item,
+  .payment-form {
     grid-template-columns: 1fr;
+  }
+
+  .item-actions {
+    justify-content: stretch;
+  }
+
+  .tracked-item button {
+    flex: 1 1 auto;
   }
 
   .spend-donut {

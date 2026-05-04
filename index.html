@@ -6,7 +6,7 @@
     <title>MoneyPilot | Financial Tracking Dashboard</title>
     <meta
       name="description"
-      content="A centralized automated financial tracking dashboard for spending, bills, alerts, and gamified savings progress."
+      content="A centralized financial tracking dashboard for user-entered bills, subscriptions, payments, due dates, and progress."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,8 +27,8 @@
       </button>
       <nav class="main-nav" aria-label="Dashboard sections">
         <a href="#overview">Overview</a>
+        <a href="#entry">Add Item</a>
         <a href="#calendar">Dates</a>
-        <a href="#automation">Automation</a>
         <a href="#quests">Quests</a>
       </nav>
     </header>
@@ -38,74 +38,120 @@
         <div class="hero-panel">
           <div class="eyebrow">Centralized Visual Dashboard</div>
           <div class="hero-title-row">
-            <h1 id="page-title">One place for bills, spending, and progress.</h1>
+            <h1 id="page-title">Track bills, subscriptions, payments, and due dates.</h1>
             <div class="sync-pill">
               <span class="pulse" aria-hidden="true"></span>
-              Synced 4 min ago
+              <span id="sync-status">Ready for entries</span>
             </div>
           </div>
           <p class="hero-copy">
-            MoneyPilot reduces manual entry, combines every due date into one stream,
-            keeps bill status visible, and turns discipline into small daily wins.
+            Add any recurring or one-time money obligation with its due date. The dashboard
+            then updates your date stream, bill status, cashflow view, alerts, and progress score.
           </p>
 
           <div class="summary-grid" aria-label="Financial summary">
             <article>
-              <span>Safe to Spend</span>
-              <strong id="safe-to-spend">$842</strong>
-              <small>after bills and savings</small>
+              <span>Total Due</span>
+              <strong id="total-due">$0</strong>
+              <small>open items being tracked</small>
             </article>
             <article>
-              <span>Autopay Coverage</span>
-              <strong>92%</strong>
-              <small>11 of 12 bills linked</small>
+              <span>Paid Coverage</span>
+              <strong id="coverage-percent">0%</strong>
+              <small id="coverage-detail">No items yet</small>
             </article>
             <article>
               <span>Discipline Score</span>
-              <strong id="discipline-score">740</strong>
-              <small>Gold streak active</small>
+              <strong id="discipline-score">500</strong>
+              <small id="score-detail">Add items to start scoring</small>
             </article>
           </div>
         </div>
 
-        <aside class="status-panel" aria-label="Persistent bill status">
+        <aside class="status-panel" aria-label="Persistent payment status">
           <div class="section-heading">
             <span>Billard</span>
-            <h2>Always-on bill status</h2>
+            <h2>Always-on due status</h2>
           </div>
-          <div class="bill-gauge" aria-label="Eighty six percent of bills are covered">
+          <div class="bill-gauge" aria-label="Payment coverage gauge">
             <svg viewBox="0 0 180 180" aria-hidden="true">
               <circle class="gauge-track" cx="90" cy="90" r="70"></circle>
-              <circle class="gauge-value" cx="90" cy="90" r="70"></circle>
+              <circle id="gauge-value" class="gauge-value" cx="90" cy="90" r="70"></circle>
             </svg>
             <div class="gauge-label">
-              <strong>86%</strong>
-              <span>covered</span>
+              <strong id="gauge-percent">0%</strong>
+              <span>paid</span>
             </div>
           </div>
-          <ul class="status-list">
-            <li><span class="status ok" aria-hidden="true"></span>Rent funded</li>
-            <li><span class="status ok" aria-hidden="true"></span>Card autopay ready</li>
-            <li><span class="status warn" aria-hidden="true"></span>Phone due in 3 days</li>
-            <li><span class="status risk" aria-hidden="true"></span>Utility estimate high</li>
-          </ul>
+          <ul id="status-list" class="status-list"></ul>
         </aside>
+      </section>
+
+      <section id="entry" class="entry-grid" aria-label="User payment entry">
+        <article class="card entry-card">
+          <div class="section-heading">
+            <span>User Input</span>
+            <h2>Add any payment</h2>
+          </div>
+          <form id="payment-form" class="payment-form">
+            <label>
+              Name
+              <input id="item-name" name="name" type="text" placeholder="Rent, Netflix, loan payment" required />
+            </label>
+            <label>
+              Type
+              <select id="item-type" name="type" required>
+                <option value="Bill">Bill</option>
+                <option value="Subscription">Subscription</option>
+                <option value="Payment">Payment</option>
+              </select>
+            </label>
+            <label>
+              Amount
+              <input id="item-amount" name="amount" type="number" min="0" step="0.01" placeholder="0.00" required />
+            </label>
+            <label>
+              Due date
+              <input id="item-date" name="date" type="date" required />
+            </label>
+            <label>
+              Frequency
+              <select id="item-frequency" name="frequency">
+                <option value="One-time">One-time</option>
+                <option value="Weekly">Weekly</option>
+                <option value="Monthly">Monthly</option>
+                <option value="Yearly">Yearly</option>
+              </select>
+            </label>
+            <label>
+              Status
+              <select id="item-status" name="status">
+                <option value="Unpaid">Unpaid</option>
+                <option value="Paid">Paid</option>
+              </select>
+            </label>
+            <button class="primary-action" type="submit">Add to Dashboard</button>
+          </form>
+        </article>
+
+        <article class="card item-card">
+          <div class="section-heading">
+            <span>Payments</span>
+            <h2>Your tracked items</h2>
+          </div>
+          <div id="item-list" class="item-list" aria-live="polite"></div>
+        </article>
       </section>
 
       <section class="dashboard-grid" aria-label="Financial dashboard widgets">
         <article class="card spending-card">
           <div class="section-heading">
             <span>Lovely Spender</span>
-            <h2>Auto-categorized spending</h2>
+            <h2>Totals by entry type</h2>
           </div>
           <div class="spending-layout">
-            <div class="spend-donut" aria-label="Spending by category"></div>
-            <div class="legend">
-              <span><i class="swatch groceries"></i>Groceries <b>$412</b></span>
-              <span><i class="swatch transit"></i>Transit <b>$126</b></span>
-              <span><i class="swatch fun"></i>Fun <b>$238</b></span>
-              <span><i class="swatch bills"></i>Bills <b>$1,420</b></span>
-            </div>
+            <div id="spend-donut" class="spend-donut" aria-label="Totals by bill, subscription, and payment"></div>
+            <div id="legend" class="legend"></div>
           </div>
         </article>
 
@@ -114,32 +160,20 @@
             <span>Show Watcher</span>
             <h2>Consolidated due dates</h2>
           </div>
-          <div id="bill-timeline" class="timeline" aria-label="Upcoming bills"></div>
+          <div id="bill-timeline" class="timeline" aria-label="Upcoming due dates"></div>
         </article>
 
-        <article id="automation" class="card automation-card">
+        <article class="card automation-card">
           <div class="section-heading">
             <span>Automation</span>
-            <h2>Manual entry minimized</h2>
+            <h2>Entry assistance</h2>
           </div>
-          <div class="connection-list">
-            <button class="connection-row" type="button" data-source="Checking">
-              <span class="source-icon bank" aria-hidden="true"></span>
-              <span><strong>Checking</strong><small>Bank feed connected</small></span>
-              <b>Live</b>
-            </button>
-            <button class="connection-row" type="button" data-source="Credit Card">
-              <span class="source-icon card" aria-hidden="true"></span>
-              <span><strong>Credit Card</strong><small>Merchant rules active</small></span>
-              <b>Live</b>
-            </button>
-            <button class="connection-row" type="button" data-source="Bill Inbox">
-              <span class="source-icon inbox" aria-hidden="true"></span>
-              <span><strong>Bill Inbox</strong><small>Scans due dates</small></span>
-              <b>Live</b>
-            </button>
+          <div class="automation-summary">
+            <strong id="automation-count">0 items tracked</strong>
+            <span id="automation-detail">Add a bill, subscription, or payment to begin.</span>
           </div>
-          <p id="sync-message" class="sync-message">Next automation sweep starts at 8:00 PM.</p>
+          <button id="clear-paid" class="secondary-action" type="button">Clear Paid Items</button>
+          <p id="sync-message" class="sync-message">Your entries are saved in this browser.</p>
         </article>
 
         <article id="quests" class="card quest-card">
@@ -149,18 +183,14 @@
           </div>
           <div class="level-row">
             <div>
-              <strong>Level 7</strong>
-              <span>Budget streak</span>
+              <strong id="level-label">Level 1</strong>
+              <span id="streak-label">No streak yet</span>
             </div>
             <div class="xp-bar" aria-label="Experience progress">
               <span id="xp-fill"></span>
             </div>
           </div>
-          <div class="quest-list">
-            <label><input type="checkbox" data-xp="35" />No impulse buys today</label>
-            <label><input type="checkbox" data-xp="45" />Review subscriptions</label>
-            <label><input type="checkbox" data-xp="60" />Move $25 to savings</label>
-          </div>
+          <div id="quest-list" class="quest-list"></div>
         </article>
       </section>
 
@@ -170,22 +200,7 @@
             <span>Cashflow</span>
             <h2>Next 14 days</h2>
           </div>
-          <div class="bar-chart" aria-label="Projected daily cashflow">
-            <span style="--bar: 72%"></span>
-            <span style="--bar: 54%"></span>
-            <span style="--bar: 62%"></span>
-            <span style="--bar: 41%"></span>
-            <span style="--bar: 83%"></span>
-            <span style="--bar: 58%"></span>
-            <span style="--bar: 76%"></span>
-            <span style="--bar: 46%"></span>
-            <span style="--bar: 66%"></span>
-            <span style="--bar: 35%"></span>
-            <span style="--bar: 89%"></span>
-            <span style="--bar: 64%"></span>
-            <span style="--bar: 52%"></span>
-            <span style="--bar: 70%"></span>
-          </div>
+          <div id="bar-chart" class="bar-chart" aria-label="Projected payments by due date"></div>
         </article>
 
         <article class="card alert-card">
@@ -193,26 +208,13 @@
             <span>Smart Alerts</span>
             <h2>Attention needed</h2>
           </div>
-          <div class="alert-list">
-            <section>
-              <b>Utility bill anomaly</b>
-              <span>$38 above normal. Impact reserved from safe-to-spend.</span>
-            </section>
-            <section>
-              <b>Streaming overlap</b>
-              <span>Two renewals land within 24 hours. Pause option queued.</span>
-            </section>
-            <section>
-              <b>Rent buffer complete</b>
-              <span>Full payment is protected until the next due date.</span>
-            </section>
-          </div>
+          <div id="alert-list" class="alert-list"></div>
         </article>
       </section>
     </main>
 
     <footer class="app-footer">
-      <p>MoneyPilot prototype. Built for automated visual financial tracking.</p>
+      <p>MoneyPilot prototype. Entries stay private in local browser storage.</p>
     </footer>
 
     <script src="app.js"></script>
