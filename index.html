@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoneyPilot | Financial Tracking Dashboard</title>
+    <meta
+      name="description"
+      content="A centralized automated financial tracking dashboard for spending, bills, alerts, and gamified savings progress."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#overview" aria-label="MoneyPilot dashboard home">
+        <span class="brand-mark" aria-hidden="true">$</span>
+        <span>MoneyPilot</span>
+      </a>
+      <button class="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        Menu
+      </button>
+      <nav class="main-nav" aria-label="Dashboard sections">
+        <a href="#overview">Overview</a>
+        <a href="#calendar">Dates</a>
+        <a href="#automation">Automation</a>
+        <a href="#quests">Quests</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="overview" class="hero-grid" aria-labelledby="page-title">
+        <div class="hero-panel">
+          <div class="eyebrow">Centralized Visual Dashboard</div>
+          <div class="hero-title-row">
+            <h1 id="page-title">One place for bills, spending, and progress.</h1>
+            <div class="sync-pill">
+              <span class="pulse" aria-hidden="true"></span>
+              Synced 4 min ago
+            </div>
+          </div>
+          <p class="hero-copy">
+            MoneyPilot reduces manual entry, combines every due date into one stream,
+            keeps bill status visible, and turns discipline into small daily wins.
+          </p>
+
+          <div class="summary-grid" aria-label="Financial summary">
+            <article>
+              <span>Safe to Spend</span>
+              <strong id="safe-to-spend">$842</strong>
+              <small>after bills and savings</small>
+            </article>
+            <article>
+              <span>Autopay Coverage</span>
+              <strong>92%</strong>
+              <small>11 of 12 bills linked</small>
+            </article>
+            <article>
+              <span>Discipline Score</span>
+              <strong id="discipline-score">740</strong>
+              <small>Gold streak active</small>
+            </article>
+          </div>
+        </div>
+
+        <aside class="status-panel" aria-label="Persistent bill status">
+          <div class="section-heading">
+            <span>Billard</span>
+            <h2>Always-on bill status</h2>
+          </div>
+          <div class="bill-gauge" aria-label="Eighty six percent of bills are covered">
+            <svg viewBox="0 0 180 180" aria-hidden="true">
+              <circle class="gauge-track" cx="90" cy="90" r="70"></circle>
+              <circle class="gauge-value" cx="90" cy="90" r="70"></circle>
+            </svg>
+            <div class="gauge-label">
+              <strong>86%</strong>
+              <span>covered</span>
+            </div>
+          </div>
+          <ul class="status-list">
+            <li><span class="status ok" aria-hidden="true"></span>Rent funded</li>
+            <li><span class="status ok" aria-hidden="true"></span>Card autopay ready</li>
+            <li><span class="status warn" aria-hidden="true"></span>Phone due in 3 days</li>
+            <li><span class="status risk" aria-hidden="true"></span>Utility estimate high</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="dashboard-grid" aria-label="Financial dashboard widgets">
+        <article class="card spending-card">
+          <div class="section-heading">
+            <span>Lovely Spender</span>
+            <h2>Auto-categorized spending</h2>
+          </div>
+          <div class="spending-layout">
+            <div class="spend-donut" aria-label="Spending by category"></div>
+            <div class="legend">
+              <span><i class="swatch groceries"></i>Groceries <b>$412</b></span>
+              <span><i class="swatch transit"></i>Transit <b>$126</b></span>
+              <span><i class="swatch fun"></i>Fun <b>$238</b></span>
+              <span><i class="swatch bills"></i>Bills <b>$1,420</b></span>
+            </div>
+          </div>
+        </article>
+
+        <article id="calendar" class="card timeline-card">
+          <div class="section-heading">
+            <span>Show Watcher</span>
+            <h2>Consolidated due dates</h2>
+          </div>
+          <div id="bill-timeline" class="timeline" aria-label="Upcoming bills"></div>
+        </article>
+
+        <article id="automation" class="card automation-card">
+          <div class="section-heading">
+            <span>Automation</span>
+            <h2>Manual entry minimized</h2>
+          </div>
+          <div class="connection-list">
+            <button class="connection-row" type="button" data-source="Checking">
+              <span class="source-icon bank" aria-hidden="true"></span>
+              <span><strong>Checking</strong><small>Bank feed connected</small></span>
+              <b>Live</b>
+            </button>
+            <button class="connection-row" type="button" data-source="Credit Card">
+              <span class="source-icon card" aria-hidden="true"></span>
+              <span><strong>Credit Card</strong><small>Merchant rules active</small></span>
+              <b>Live</b>
+            </button>
+            <button class="connection-row" type="button" data-source="Bill Inbox">
+              <span class="source-icon inbox" aria-hidden="true"></span>
+              <span><strong>Bill Inbox</strong><small>Scans due dates</small></span>
+              <b>Live</b>
+            </button>
+          </div>
+          <p id="sync-message" class="sync-message">Next automation sweep starts at 8:00 PM.</p>
+        </article>
+
+        <article id="quests" class="card quest-card">
+          <div class="section-heading">
+            <span>College Student</span>
+            <h2>Gamified progress</h2>
+          </div>
+          <div class="level-row">
+            <div>
+              <strong>Level 7</strong>
+              <span>Budget streak</span>
+            </div>
+            <div class="xp-bar" aria-label="Experience progress">
+              <span id="xp-fill"></span>
+            </div>
+          </div>
+          <div class="quest-list">
+            <label><input type="checkbox" data-xp="35" />No impulse buys today</label>
+            <label><input type="checkbox" data-xp="45" />Review subscriptions</label>
+            <label><input type="checkbox" data-xp="60" />Move $25 to savings</label>
+          </div>
+        </article>
+      </section>
+
+      <section class="lower-grid" aria-label="Cashflow and alerts">
+        <article class="card cashflow-card">
+          <div class="section-heading">
+            <span>Cashflow</span>
+            <h2>Next 14 days</h2>
+          </div>
+          <div class="bar-chart" aria-label="Projected daily cashflow">
+            <span style="--bar: 72%"></span>
+            <span style="--bar: 54%"></span>
+            <span style="--bar: 62%"></span>
+            <span style="--bar: 41%"></span>
+            <span style="--bar: 83%"></span>
+            <span style="--bar: 58%"></span>
+            <span style="--bar: 76%"></span>
+            <span style="--bar: 46%"></span>
+            <span style="--bar: 66%"></span>
+            <span style="--bar: 35%"></span>
+            <span style="--bar: 89%"></span>
+            <span style="--bar: 64%"></span>
+            <span style="--bar: 52%"></span>
+            <span style="--bar: 70%"></span>
+          </div>
+        </article>
+
+        <article class="card alert-card">
+          <div class="section-heading">
+            <span>Smart Alerts</span>
+            <h2>Attention needed</h2>
+          </div>
+          <div class="alert-list">
+            <section>
+              <b>Utility bill anomaly</b>
+              <span>$38 above normal. Impact reserved from safe-to-spend.</span>
+            </section>
+            <section>
+              <b>Streaming overlap</b>
+              <span>Two renewals land within 24 hours. Pause option queued.</span>
+            </section>
+            <section>
+              <b>Rent buffer complete</b>
+              <span>Full payment is protected until the next due date.</span>
+            </section>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>MoneyPilot prototype. Built for automated visual financial tracking.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
